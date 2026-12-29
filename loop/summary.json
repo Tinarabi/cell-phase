@@ -1,0 +1,37 @@
+{
+  "seed": 52000,
+  "loops": 2700,
+  "predicted": 2700,
+  "largest_error_rad": 7.933260941837928e-08,
+  "groups": {
+    "samples ka = pi": {
+      "loops": 945,
+      "predicted": 945,
+      "wrong_phase": 0
+    },
+    "skips ka = pi, B at 0.4": {
+      "loops": 606,
+      "predicted": 606,
+      "wrong_phase": 261
+    },
+    "skips ka = pi, B at 0.5": {
+      "loops": 562,
+      "predicted": 562,
+      "wrong_phase": 0
+    },
+    "skips ka = pi, B elsewhere": {
+      "loops": 587,
+      "predicted": 587,
+      "wrong_phase": 278
+    }
+  },
+  "states": {
+    "cases": 600,
+    "resolved": 600,
+    "unresolved": 0,
+    "degenerate": 0,
+    "projector": 1.8614176333908288e-16,
+    "energy_relative": 3.394030303241402e-16,
+    "sites": 8.583517376599112e-16
+  }
+}

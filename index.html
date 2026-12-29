@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move the cell, keep the chain</title>
+<style>
+body{font:17px/1.5 system-ui;color:#172e44;margin:2vw auto;width:min(95%,1080px)}
+main{display:grid;grid-template-columns:2fr 1fr;gap:2em}
+h1{font-size:clamp(23px,4vw,36px);margin:0}
+svg,img{width:100%;display:block}
+label,input{display:block;width:100%;margin-bottom:.55em}
+output{float:right;font-weight:bold}
+button{color:white;background:#166863;font:inherit;border:0;padding:.4em 1em}
+td,th{padding:.25em .6em;text-align:left}tr:nth-child(even){background:#f1f5f7}
+table{font:clamp(11px,3vw,16px) monospace}
+#readout{color:#943415;min-height:4em}
+@media(max-width:780px){main{display:flex;flex-direction:column;gap:0}aside{display:contents}#control{order:-1}input{display:inline-block;width:42%;vertical-align:middle}label{margin-bottom:0}#readout{min-height:0}}
+#mobile{display:none}
+select{font:inherit;color:inherit;max-width:100%;margin-bottom:.55em}
+#gap{font-variant-numeric:tabular-nums}
+#checks{font-variant-numeric:tabular-nums;color:#07565b}
+details{margin:.5em 0;padding:.6em 1em;background:#f1f5f7}summary{cursor:pointer;font-weight:bold}
+@media(max-width:560px){
+ #mobile:not(:empty){display:block}#mobile:not(:empty)+#plot{display:none}
+ #mobile svg{margin:.2em auto;max-width:380px}#mobile p{margin:.8em 0 .2em}#mobile p+svg{margin-top:0}
+ table{width:100%;font-size:clamp(12px,3.55vw,16px)}td,th{padding:.35em .1em}
+ td{font-variant-numeric:tabular-nums}
+}
+</style>
+<h1>Move the cell, keep the chain</h1>
+<main>
+<div id="mobile"></div><div id="plot"><img src="chain.svg" alt="At half the zone edge a shifted cell changes the B phase by a quarter turn"></div>
+<aside>
+<div id="control">
+<label for="q">ka <output id="qval"></output><input id="q" type="range" min="-1" max="1" step=".01" value=".5"></label>
+<label for="t">t₂ / t₁ <output id="tval"></output><input id="t" type="range" min="0" max="2" step=".01" value="1.6"></label>
+<label for="s">Cell shift <output id="sval"></output><input id="s" type="range" min="0" max="1" value="1"></label>
+<label for="close">Closer than a slider step, at ka = π</label>
+<select id="close"><option value="">Use the sliders</option><option value="small">t₂ / t₁ = 1 + 10⁻¹²</option><option value="step">t₂ / t₁ = 1 + 2⁻⁵²</option><option value="closed">t₂ / t₁ = 1</option></select>
+<button id="reset">Reset</button>
+<div aria-live="polite"><p id="readout"></p><p id="gap"></p></div>
+<p id="checks"></p>
+<a id="export" hidden download="cell-state.json">Save current state</a>
+</div>
+<section>
+<h2>Follow orbital B</h2>
+<p>Cell n holds Aₙ and Bₙ₋ₛ. With Fourier factors e⁺ⁱᵏⁿᵃ, moving B to cell n + s multiplies its basis ket by e⁺ⁱᵏˢᵃ. Its coefficient acquires the opposite phase.</p>
+<p>U = diag(1, e⁺ⁱᵏˢᵃ)<br>H′ = U† H U<br>c′ = U† c</p>
+<p>The circles show the lower-band B coefficient with A real and positive. The radius is 1/√2. Arrow keys move focused sliders.</p>
+<a href="state.json" download>Export opening state</a>
+</section>
+</aside>
+</main>
+<h2>Predict, then check</h2>
+<details><summary>1 · At ka = π/2, what happens to B when s goes from 0 to 1?</summary>
+Reset to the opening values. Its coefficient turns by −π/2 modulo 2π. Its site factor gains +π/2. Omitting that factor moves the reconstructed B amplitude by 1/√5 in the five-cell normalization.</details>
+<details><summary>2 · Will the two energies split if you change s at the gap closure?</summary>
+Set ka = π and t₂ / t₁ = 1. The off-diagonal element vanishes in both conventions. Every vector in the two-dimensional space has the same energy. Only the full subspace is unique.</details>
+<details><summary>3 · Is a gap of 2 × 10⁻¹² the same as a closed gap?</summary>
+Choose 1 + 10⁻¹², then 1 + 2⁻⁵², then 1. The first gap is small and still leaves one lower band with its own phase. The second is not zero, but it is below the tolerance, a bound on the change from one rounding step in both inputs. The third is a true degeneracy. The arrow is drawn only in the first case.</details>
+<p>A <b>cell label</b> groups the same sites differently. A <b>new origin</b> changes the position reference for all orbitals and the reported Berry phase. Changing a finite chain’s <b>termination</b> removes or adds physical bonds. Only relabeling is applied here.</p>
+<h2>Compare physical sites</h2>
+<p>Normalize the same five-cell window to one in both bases. Can you change the B phase while keeping every amplitude fixed? Try t₂ = 0, then close the gap at t₂ = 1 and ka = π.</p>
+<table id="table"><thead><tr><th>Site</th><th>Reference</th><th>Relabeled</th></tr></thead><tbody id="sites"></tbody></table>
+<script src="cell.js"></script></html>

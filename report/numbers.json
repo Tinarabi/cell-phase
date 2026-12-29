@@ -1,0 +1,280 @@
+{
+ "note": "Every number quoted in README.md, article.md and report/*.md. Settings are fixed inputs and counts by design.",
+ "settings": [
+  "16",
+  "17",
+  "18",
+  "19",
+  "170",
+  "190",
+  "2700",
+  "5",
+  "400",
+  "52000",
+  "51000",
+  "52001",
+  "41300",
+  "312",
+  "600",
+  "180",
+  "50",
+  "60",
+  "3",
+  "4",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "24",
+  "31",
+  "399",
+  "0",
+  "1",
+  "2",
+  "0.4",
+  "0.5",
+  "0.02",
+  "0.98",
+  "0.6",
+  "1.6",
+  "1.5",
+  "0.1",
+  "0.2",
+  "0.99",
+  "1.005",
+  "1.05",
+  "1.000001",
+  "1.000000000002",
+  "10⁻⁹",
+  "10⁻¹",
+  "10⁻²",
+  "10⁻⁶",
+  "10⁻¹²",
+  "10⁻¹⁴",
+  "10⁻¹⁵",
+  "2 × 10⁻¹²",
+  "5 × 10⁻¹³",
+  "1 × 10⁻⁶",
+  "1.000000",
+  "14",
+  "13",
+  "7",
+  "6",
+  "100",
+  "90",
+  "360",
+  "180",
+  "3.13",
+  "3.14",
+  "24",
+  "15",
+  "1.5",
+  "2005",
+  "2016",
+  "74",
+  "1674",
+  "1509.02295",
+  "0503172",
+  "2.5",
+  "15",
+  "1.2"
+ ],
+ "numbers": {
+  "loops": {
+   "text": "2700 or 2,700",
+   "what": "test loops",
+   "file": "loop/summary.json"
+  },
+  "wrong": {
+   "text": "539",
+   "what": "test loops with a phase wrong by pi",
+   "file": "loop/summary.json"
+  },
+  "right answers": {
+   "text": "2161",
+   "what": "test loops with the right phase",
+   "file": "loop/summary.json"
+  },
+  "groups": {
+   "text": "945 loops, 0 wrong, 945 as predicted; 606 loops, 261 wrong, 606 as predicted; 562 loops, 0 wrong, 562 as predicted; 587 loops, 278 wrong, 587 as predicted",
+   "what": "the four groups of test loops",
+   "file": "loop/summary.json"
+  },
+  "largest error": {
+   "text": "7.9 × 10⁻⁸",
+   "what": "largest difference from the predicted phase, radians",
+   "file": "loop/summary.json"
+  },
+  "states": {
+   "text": "600",
+   "what": "single states against a 50 digit reference",
+   "file": "loop/summary.json"
+  },
+  "state errors": {
+   "text": "1.9 × 10⁻¹⁶, 8.6 × 10⁻¹⁶, 3.4 × 10⁻¹⁶, 9 × 10⁻¹⁶",
+   "what": "largest errors in projector, site amplitude and relative energy, and a bound on them",
+   "file": "loop/summary.json"
+  },
+  "sizes": {
+   "text": "5 to 399",
+   "what": "fewest and most points among the drawn loops",
+   "file": "loop/loops.csv"
+  },
+  "millionth": {
+   "text": "549",
+   "what": "test loops whose ratio lies within a millionth of the threshold, relative",
+   "file": "loop/loops.csv"
+  },
+  "with range": {
+   "text": "1193 and 1507",
+   "what": "test loops with and without a wrong range",
+   "file": "loop/loops.csv"
+  },
+  "widest wrong": {
+   "text": "0.16",
+   "what": "largest distance from equal hopping of a wrong test loop",
+   "file": "loop/loops.csv"
+  },
+  "largest wrong n": {
+   "text": "392",
+   "what": "most points on a wrong test loop",
+   "file": "loop/loops.csv"
+  },
+  "links wrong": {
+   "text": "0.14",
+   "what": "every wrong test loop has a link smaller than this, made for this report",
+   "file": "loop/loops.csv"
+  },
+  "links right": {
+   "text": "516",
+   "what": "right test loops with a link as small as that, made for this report",
+   "file": "loop/loops.csv"
+  },
+  "rc9": {
+   "text": "1.0124",
+   "what": "threshold ratio, 9 points from ka = 0, B at 0.4",
+   "file": "loop.py"
+  },
+  "rc399": {
+   "text": "1.0000062",
+   "what": "threshold ratio, 399 points from ka = 0, B at 0.4",
+   "file": "loop.py"
+  },
+  "rc5": {
+   "text": "1.0417",
+   "what": "threshold ratio, 5 points from ka = 0, B at 0.4",
+   "file": "loop.py"
+  },
+  "step wrong": {
+   "text": "182, −178",
+   "what": "step 5 at ratio 1.005: true and used turn after allowing for B, degrees",
+   "file": "report/data/06-nine-steps.csv"
+  },
+  "step right": {
+   "text": "168",
+   "what": "step 5 at ratio 1.05, degrees",
+   "file": "report/data/06-nine-steps.csv"
+  },
+  "turns": {
+   "text": "198, 162, 184",
+   "what": "turn of h* over the step across pi: true and used at 1.005, true at 1.05, degrees",
+   "file": "report/data/07-crossing.csv"
+  },
+  "limit": {
+   "text": "196, 16",
+   "what": "largest turn of h* that one of nine steps keeps, and the part owed to B, degrees",
+   "file": "loop.py"
+  },
+  "link 1.005": {
+   "text": "0.02",
+   "what": "smallest link of the nine point loop at ratio 1.005, made for this report",
+   "file": "loop.py"
+  },
+  "link 1.05": {
+   "text": "0.10",
+   "what": "smallest link of the nine point loop at ratio 1.05, made for this report",
+   "file": "loop.py"
+  },
+  "example": {
+   "text": "0.40 and 1.40",
+   "what": "computed phase over pi at ratio 1.005 with nine points and with eight, B at 0.4",
+   "file": "loop.py"
+  },
+  "unequal": {
+   "text": "0.40, 1.40, 188, −172",
+   "what": "unequal steps: computed and true phase over pi, then the long step true and used, degrees",
+   "file": "report/data/15-unequal-steps.csv"
+  },
+  "width agreement": {
+   "text": "3.6 × 10⁻¹¹",
+   "what": "largest relative difference in the width between formula and bisection",
+   "file": "report/data/11-width.csv"
+  },
+  "scan": {
+   "text": "475, 102",
+   "what": "loops of the map, and how many are wrong",
+   "file": "loop/scan.csv"
+  },
+  "pilot": {
+   "text": "40 of 60",
+   "what": "first formula on the pilot loops, as the design note records it",
+   "file": "LOOP.md"
+  },
+  "pilot second": {
+   "text": "180 of 180",
+   "what": "second formula on the pilot loops, as the design note records it",
+   "file": "LOOP.md"
+  },
+  "near cases": {
+   "text": "1,024, 624, 400",
+   "what": "states close to the closure: all, fixed, seeded",
+   "file": "near.json"
+  },
+  "near error": {
+   "text": "2.2 × 10⁻¹⁶",
+   "what": "largest error of the projector entry there",
+   "file": "near.json"
+  },
+  "tolerance": {
+   "text": "1.8 × 10⁻¹⁵",
+   "what": "gap tolerance near equal hopping, in t1",
+   "file": "near.py"
+  },
+  "input step": {
+   "text": "3.5 × 10⁻⁴ and 0.035",
+   "what": "change of the projector entry for one rounding step of an input, at offsets 10^-12 and 10^-14",
+   "file": "near.json"
+  },
+  "first solver": {
+   "text": "3.1 × 10⁻⁵",
+   "what": "error of the first version at ratio 1 + 2e-12, made for this report",
+   "file": "report/figures_first.py"
+  },
+  "first worst": {
+   "text": "1.3 × 10⁻⁴",
+   "what": "largest error of the first formula over the fixed cases, made for this report",
+   "file": "report/data/17-near-closure.csv"
+  },
+  "cross check": {
+   "text": "1,136",
+   "what": "cases compared with diagonalization, all within 10^-15",
+   "file": "independent.py"
+  },
+  "relabel": {
+   "text": "−0.678π to 0.822π, 1.886796",
+   "what": "B phase before and after renaming at ka = pi/2, ratio 1.6, and the band energy in t1",
+   "file": "state.json"
+  },
+  "berry": {
+   "text": "0.4π, 1.4π",
+   "what": "loop phases with the position of B at ratios 0.6 and 1.6",
+   "file": "berry.json"
+  },
+  "tests": {
+   "text": "37",
+   "what": "automated tests",
+   "file": "test_report.py"
+  }
+ }
+}

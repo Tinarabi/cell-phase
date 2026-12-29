@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Walk around the loop</title><style>
+:root{--bg:#fff;--ink:#172e44;--soft:#50667a;--line:#ccd6de;--warm:#b44019;--cool:#166863;--box:#eef4f6}
+@media(prefers-color-scheme:dark){:root{--bg:#101c26;--ink:#e2ebf1;--soft:#a8bac8;--line:#31465a;--warm:#ff9a75;--cool:#62cdbd;--box:#182a38}}
+*{box-sizing:border-box}body{font:17px/1.5 system-ui;margin:0 auto;max-width:1040px;padding:20px 16px 40px;color:var(--ink);background:var(--bg)}
+h1{line-height:1.2;margin:.2em 0}h2{font-size:1.1rem;margin:.6em 0 .2em}p{max-width:74ch;margin:.5em 0}.soft{color:var(--soft);font-size:.92rem}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 22px;margin:14px 0}label{font-size:.95rem}output{font-weight:600;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;accent-color:var(--cool)}button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:4px;padding:.35em .7em;margin:0 .3em .3em 0}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}a{color:var(--cool)}#verdict{background:var(--box);border-left:5px solid var(--cool);padding:.7em 1em;min-height:6.6em}#verdict.bad{border-color:var(--warm)}#verdict.none{border-color:var(--soft)}#verdict b{display:block;font-size:1.25rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:720px){.pair{grid-template-columns:minmax(0,1fr)}}svg{display:block;width:100%;height:auto}svg text{fill:var(--soft);font-size:13px}
+</style></head><body>
+<p class="soft">An ideal chain with two sites per cell. All numbers are computed in this page. No material, no measurement.</p>
+<h1>Walk around the loop</h1>
+<noscript><p>This page needs JavaScript. The main result is in <a href="figures/region.svg">this figure</a>.</p></noscript>
+<p>As ka runs once from 0 to 2π, the lower band picks up a phase. Its true value jumps by π when t₂/t₁ passes 1. A computer sees only a few equally spaced points of the loop. Choose them, and see when it gets the answer wrong.</p>
+<form id="form">
+<label for="n">Points on the loop <output id="nt" for="n"></output><input id="n" type="range" min="5" max="60" step="1" value="9"></label>
+<label for="t">Hopping ratio t₂/t₁ <output id="tt" for="t"></output><input id="t" type="range" min="0.9" max="1.1" step="0.001" value="1.005"></label>
+<label for="o">First point, in steps after ka = 0 <output id="ot" for="o"></output><input id="o" type="range" min="0" max="0.95" step="0.05" value="0"></label>
+<label for="b">Position of B in the cell <output id="bt" for="b"></output><input id="b" type="range" min="0" max="0.95" step="0.05" value="0.4"></label></form>
+<p><button type="button" id="reset">Reset</button><button type="button" id="half">Put B halfway</button><button type="button" id="save">Save this loop</button></p>
+<div id="verdict" aria-live="polite"><b id="head"></b><span id="why"></span></div>
+<div class="pair"><div><h2>The loop near zero</h2><div id="loop"></div></div><div><h2>Where this grid is wrong</h2><div id="map"></div></div></div>
+<p class="soft">Left: the points 1 + (t₂/t₁)exp(ika) in the complex plane, magnified around zero. The dashed curve is the true path. If the grid skips ka = π, the thick segment is the step over it. Its limit is half a turn plus a small angle, 2π/n times the position of B, when the ratio is above 1. Right: shaded ratios give a wrong phase for this grid. The dot is your setting.</p>
+<p class="soft">Moving B also moves the true phase, because the phase depends on where the orbitals sit. The jump of π does not depend on it. <a href="loop/loops.csv" download>2700 tested loops</a> · <a href="LOOP.md">Derivation and test</a> · <a href="article.md">Article</a> · <a href="index.html">Move the cell</a></p>
+<script>
+const $=i=>document.getElementById(i),v=i=>+$(i).value,start={n:9,t:1.005,o:0,b:.4},P=Math.PI;
+function skips(n,o){const x=((n/2-o)%1+1)%1;return Math.min(x,1-x)>1e-9?x:0}
+function edge(n,o,b){const i=skips(n,o);if(!i)return 1;const d=P/n,u=(2*i-1)*d,w=(1-2*b)*d,A=Math.sin(d+w),B=Math.sin(w)*Math.cos(u),C=Math.sin(d-w);return(B+Math.sqrt(B*B+A*C))/A}
+function point(k,t){return[1+t*Math.cos(k),t*Math.sin(k)]}
+function phase(n,o,b,t){let sum=0;for(let j=0;j<n;j++){const p=point(2*P*(j+o)/n,t),q=point(2*P*(j+1+o)/n,t),x=Math.atan2(q[1],q[0])-Math.atan2(p[1],p[0])-2*P*b/n;sum+=Math.atan2(Math.sin(x),1+Math.cos(x))}
+ // Each link is (1 + exp(ix))/2. Its argument is half the short way round.
+ return((-sum/P)%2+2)%2}
+function run(){const n=v('n'),t=v('t'),o=v('o'),b=v('b'),closed=Math.abs(t-1)<1e-12,truth=(b+(t>1?1:0))%2,got=closed?null:phase(n,o,b,t),d=closed?0:Math.abs(((got-truth+1)%2+2)%2-1);return{n,t,o,b,closed,truth,got,wrong:!closed&&d>.5,edge:edge(n,o,b),sampled:!skips(n,o)}}
+const f=(x,k=3)=>x.toFixed(k),pi=x=>f((+f(x,2))%2,2)+'π',edges=(a,b)=>{const k=b-a<.0005?7:4;return f(a,k)+' and '+f(b,k)};
+function draw(){const r=run();$('nt').textContent=r.n;$('tt').textContent=f(r.t);$('ot').textContent=f(r.o,2);$('bt').textContent=f(r.b,2)+' a';
+ $('verdict').className=r.wrong?'bad':r.closed?'none':'';$('head').textContent=r.closed?'Undefined: the gap is closed':r.wrong?`Wrong by π: computed ${pi(r.got)}, true ${pi(r.truth)}`:`Right: ${pi(r.got)}`;
+ const lo=Math.min(1,r.edge),hi=Math.max(1,r.edge);
+ $('why').textContent=r.closed?'At t₂/t₁ = 1 and ka = π the two bands touch. No single lower band exists, so no phase belongs to it.':r.sampled?'This grid contains ka = π, so it is right for every ratio except 1.':hi-lo<1e-9?'With B exactly halfway no grid goes wrong, whether or not it contains ka = π.':`This grid skips ka = π. It is wrong for ratios between ${edges(lo,hi)}.`;
+ loop(r);map(r)}
+const tone=r=>r.closed?'var(--soft)':r.wrong?'var(--warm)':'var(--cool)';
+function loop(r){const w=Math.max(280,$('loop').clientWidth),h=320,S=(h/2-14)/(r.t*Math.sin(Math.min(P/2,2.1*P/r.n))),X=x=>w*.45+S*x,Y=y=>h/2-S*y;let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Sampled loop near zero in the complex plane"><path d="M0 ${h/2}H${w}M${w*.45} 0V${h}" stroke="var(--line)"/>`;
+ const pts=[...Array(721)].map((_,i)=>point(P*i/360,r.t));s+=`<polyline points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--soft)" stroke-dasharray="5 4" stroke-width="1.6"/>`;
+ for(let j=0;j<r.n;j++){const k=2*P*(j+r.o)/r.n,m=k+2*P/r.n,p=point(k,r.t),q=point(m,r.t),over=!r.sampled&&k<P&&m>P;s+=`<path d="M${X(p[0])} ${Y(p[1])}L${X(q[0])} ${Y(q[1])}" stroke="${over?tone(r):'var(--line)'}" stroke-width="${over?5:1.5}"/>`}
+ for(let j=0;j<r.n;j++){const p=point(2*P*(j+r.o)/r.n,r.t);s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="var(--cool)"/>`}
+ $('loop').innerHTML=s+`<circle cx="${w*.45}" cy="${h/2}" r="5" fill="var(--ink)"/><text x="${w*.45-16}" y="${h/2+18}">0</text></svg>`}
+function map(r){const w=Math.max(280,$('map').clientWidth),h=300,L=50,B=42,X=b=>L+b*(w-L-10),Y=t=>12+(1.1-Math.min(1.1,Math.max(.9,t)))/.2*(h-B-12),e=[...Array(100)].map((_,i)=>[i/100,edge(r.n,r.o,i/100)]),line=e.map(([b,t])=>X(b).toFixed(1)+','+Y(t).toFixed(1)).join(' ');
+ let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Ratios with a wrong phase against the position of B">`;for(const t of [.9,.95,1,1.05,1.1])s+=`<path d="M${L} ${Y(t)}H${w-10}" stroke="${t===1?'var(--ink)':'var(--line)'}"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${t}</text>`;
+ for(const b of [0,.25,.5,.75])s+=`<text x="${X(b)}" y="${h-B+18}" text-anchor="middle">${b}</text>`;
+ $('map').innerHTML=s+`<text x="${(L+w)/2}" y="${h-5}" text-anchor="middle">Position of B (a)</text><polygon points="${line} ${X(.99)},${Y(1)} ${X(0)},${Y(1)}" fill="var(--warm)" opacity=".25"/><polyline points="${line}" fill="none" stroke="var(--warm)" stroke-width="2"/><circle cx="${X(r.b)}" cy="${Y(r.t)}" r="7" fill="${tone(r)}" stroke="var(--bg)" stroke-width="2"/></svg>`}
+for(const i of ['n','t','o','b'])$(i).oninput=draw;$('reset').onclick=()=>{for(const i in start)$(i).value=start[i];draw()};$('half').onclick=()=>{$('b').value=.5;draw()};addEventListener('resize',draw);
+$('save').onclick=()=>{const r=run(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({points:r.n,first_point_steps:r.o,hopping_ratio:r.t,b_position_a:r.b,computed_phase_pi:r.got,true_phase_pi:r.closed?null:r.truth,wrong:r.closed?null:r.wrong,threshold:r.edge},null,1)],{type:'application/json'}));a.download='loop.json';a.click()};draw();
+</script></body></html>
