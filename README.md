@@ -1,8 +1,16 @@
-# cell-phase
+**Condensed matter** · [Article](article.md) · [PDF](report/article.pdf) · [Figure data](report/data/) · [Download ZIP](https://github.com/Tinarabi/cell-phase/archive/refs/heads/main.zip)
 
-**When does a computer get the phase of a loop wrong, although every state on it is right?** A numerical study of an ideal chain with two sites per cell.
+# A half-turn error in geometric phase
+
+A chain with two sites per cell gives a clean test of an awkward numerical failure. Each sampled state can be accurate while the phase around the loop is off by π.
 
 ![Map of loops with nine points. The wrong answers fill the wedge between equal hopping and a line from a formula. The wedge vanishes when B sits halfway along the cell](report/figures/a10-map.svg)
+
+> **Try it yourself** · Extract the [ZIP](https://github.com/Tinarabi/cell-phase/archive/refs/heads/main.zip) and open `report/experiment.html` in a browser. Look for the unsampled point at the gap and compare loops with different numbers of samples.
+
+[Check the results](#check-the-results) · [Full report](report/report.pdf)
+
+## What the experiment shows
 
 An electron state is computed at a few equally spaced points on a loop, each correct to fifteen digits. Combined, they give the phase that the state collects on the way round. The answer can be wrong by π, half a turn, with no warning.
 
@@ -33,19 +41,46 @@ The figure shows the 1193 loops that have a wrong range. The other 1507 have non
 
 For unequal hopping strengths, use equally spaced samples with one exactly at *ka* = π. Of two equal-step grids, one from *ka* = 0 and one shifted by half a step, exactly one has it.
 
-## Run it
+## Check the results
 
-Python 3.13 and Node 24.
+Use Python 3.13 from the repository root. Install Node.js 24 for the browser calculation tests. Create a separate environment for the [pinned packages](requirements.txt). The interactive experiment runs without Python.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export OPENBLAS_NUM_THREADS=1
+python report/quoted.py --check
+python -m unittest -q
+```
+
+<details>
+<summary>Windows Command Prompt</summary>
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+set OPENBLAS_NUM_THREADS=1
+set PYTHONUTF8=1
+python report/quoted.py --check
+python -m unittest -q
+```
+
+</details>
+
+On Windows with Python 3.13, the reported values matched the saved results. **36 of 37 tests passed.** The last digits of the regenerated parameter `t` differ from the saved seed table. Failed checks were `test_cases_from_the_seed`.
+
+## Reproduce the analysis
+
+Run these commands in a fresh copy to keep the saved outputs intact. Python 3.13 and Node 24.
 
 ```sh
-python3.13 -m venv .venv && . .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest           # 37 tests
 python loop.py               # the test of 2700 loops, 1 to 2 minutes
 python near.py               # states close to the closing gap
 ```
 
-## What is where
+## Repository guide
 
 | Path | Content |
 |---|---|
